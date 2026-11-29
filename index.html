@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>UCL Draft</title>
+<style>
+:root{--bg:#fff;--fg:#14161a;--card:#f1f3f7;--ac:#1a56db;--mut:#6b7280;--hi:#fde68a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1218;--fg:#e8eaee;--card:#1b2029;--ac:#6ea0ff;--mut:#9aa3b2;--hi:#5b4a0a}}
+:root[data-theme="dark"]{--bg:#0f1218;--fg:#e8eaee;--card:#1b2029;--ac:#6ea0ff;--mut:#9aa3b2;--hi:#5b4a0a}
+body{background:var(--bg);color:var(--fg);font-family:system-ui,sans-serif;margin:0;padding:16px;max-width:760px;margin-inline:auto}
+h1{font-size:22px}h2{font-size:17px;margin:18px 0 8px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.c{background:var(--card);border-radius:10px;padding:10px;border:0;color:inherit;text-align:left;font:inherit}
+button.c{cursor:pointer}button.c:hover{outline:2px solid var(--ac)}
+.o{font-size:24px;font-weight:700;color:var(--ac)}.m{color:var(--mut);font-size:13px}
+.b{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:10px 16px;font-size:15px;cursor:pointer;margin:10px 0}
+.t{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}td,th{padding:4px 6px;text-align:right}td:nth-child(2),th:nth-child(2){text-align:left}
+tr.me{background:var(--hi)}tr.q8{border-bottom:2px solid var(--ac)}tr.q24{border-bottom:2px dashed var(--mut)}
+.l div{padding:3px 0;font-size:14px}
+.pc{text-align:center;min-height:210px;border-radius:18px 18px 28px 28px;padding:10px 8px;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.pc .o{position:absolute;top:6px;left:10px;font-size:22px}
+.pc .ic{margin-top:26px}
+.bronze{background:linear-gradient(160deg,rgba(176,141,87,.5),var(--card))}
+.silver{background:linear-gradient(160deg,rgba(180,190,205,.55),var(--card))}
+.gold{background:linear-gradient(160deg,rgba(230,184,0,.4),var(--card))}
+.leg{outline:2px solid #f5b700;background:linear-gradient(135deg,var(--card),rgba(245,183,0,.25))}
+.pitch{position:relative;width:100%;max-width:420px;aspect-ratio:3/4;margin:8px auto;border-radius:10px;border:2px solid #fff;background:repeating-linear-gradient(180deg,#2e8b3d 0 12.5%,#2a8037 12.5% 25%);overflow:hidden}
+.pitch::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid rgba(255,255,255,.7)}
+.pd{position:absolute;transform:translate(-50%,-50%);text-align:center;color:#fff;font-size:10px;line-height:1.1}
+.dot{width:34px;height:34px;border-radius:50%;background:#1a56db;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:11px;margin:0 auto 2px;border:2px solid #fff;outline:none}
+.dot.gold{background:#e6b800;color:#222}.dot.silver{background:#b4bece;color:#222}.dot.bronze{background:#b08d57}.dot.leg{background:#f5b700;color:#222;box-shadow:0 0 0 2px #fff}
+.pd span{text-shadow:0 1px 2px #000;display:block;max-width:56px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c .pitch .dot{width:20px;height:20px;font-size:8px;border-width:1px}
+.dn{position:absolute;top:6px;right:8px;font-size:12px;font-weight:700;padding:2px 7px;border-radius:99px;color:#fff}
+.dna1{box-shadow:0 0 0 2px #38bdf8}.dna1 .dn{background:#0ea5e9}
+.dna2{box-shadow:0 0 0 2px #a855f7,0 0 12px #a855f7}.dna2 .dn{background:#9333ea}
+.dna3{box-shadow:0 0 0 3px #f43f5e,0 0 20px #f43f5e}.dna3 .dn{background:#e11d48}
+.pd svg{width:44px;height:59px;display:block;margin:0 auto}
+.pd .r{font-weight:700;font-size:11px;color:#ffd84a}
+:root:root:root{--fg:#e8eefc;--card:#15245a;--mut:#9fb0d8;--ac:#7fb0ff}
+body{background:radial-gradient(ellipse at top,#1c3578,#0a1330 55%,#060b1f) fixed;min-height:100vh}
+h1{text-align:center;font-size:26px;letter-spacing:.5px;margin:6px 0 14px;background:linear-gradient(90deg,#fff,#7fb0ff,#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{border-left:4px solid #7fb0ff;padding-left:8px}
+button.c{transition:transform .18s,box-shadow .18s}
+button.c:hover{transform:translateY(-5px) scale(1.03);outline:none}
+.b{background:linear-gradient(135deg,#2f6bff,#7a3cff);font-weight:600;box-shadow:0 4px 14px rgba(80,90,255,.45);transition:transform .15s}
+.b:hover{transform:translateY(-2px)}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+#app>*{animation:up .35s both}
+table tr:hover{background:rgba(127,176,255,.12)}
+th{color:var(--mut)}
+.c{box-shadow:0 2px 10px rgba(0,0,0,.25)}
+.fl{perspective:900px;padding:0!important;background:none!important;box-shadow:none!important;min-height:230px;pointer-events:none;animation:en 0s calc(var(--d) + .7s) forwards}
+@keyframes en{to{pointer-events:auto}}
+.inn{position:relative;width:100%;height:230px;transform-style:preserve-3d;animation:fp .7s var(--d) forwards}
+@keyframes fp{to{transform:rotateY(180deg)}}
+.bk,.ft{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ft{transform:rotateY(180deg)}
+.dn{width:38px;height:38px;padding:0;top:6px;right:6px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:15px;line-height:1;font-weight:700;color:#fff;box-shadow:0 0 6px var(--gc);animation:gl 1.8s ease-in-out infinite}
+.dn small{font-size:9px;margin-top:1px}
+@keyframes gl{50%{box-shadow:0 0 16px 5px var(--gc)}}
+.dna1{box-shadow:0 0 0 2px #cd7f32,0 0 14px rgba(205,127,50,.7)}.dna1 .dn{background:radial-gradient(circle,#e0a066,#8a4f1d);--gc:#cd7f32}
+.dna2{box-shadow:0 0 0 2px #c0c7d1,0 0 16px rgba(192,199,209,.8)}.dna2 .dn{background:radial-gradient(circle,#eef2f7,#7b8594);--gc:#c0c7d1;color:#222}
+.dna3{box-shadow:0 0 0 3px #ffd24a,0 0 24px rgba(255,210,74,.9)}.dna3 .dn{background:radial-gradient(circle,#ffe58a,#b8860b);--gc:#ffd24a;color:#222}
+.tb{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.chip{background:rgba(255,215,0,.1);border:1px solid #c9a227;border-radius:10px;padding:6px 10px;font-size:13px}
+.bar{display:block;height:5px;min-width:130px;background:rgba(255,255,255,.15);border-radius:3px;margin-top:4px}
+.bar u{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#cd7f32,#c0c7d1,#ffd24a)}
+.bk{background:linear-gradient(180deg,#0b2f6b 0%,#07163a 60%,#050c24);border:1px solid rgba(80,150,255,.6);box-shadow:inset 0 0 30px rgba(40,110,255,.35),0 0 18px rgba(40,110,255,.25)}
+.bk svg{filter:drop-shadow(0 0 10px rgba(120,190,255,.9))}
+.bk b{font-size:12px;letter-spacing:2px;line-height:1.35}
+.bk small{font-size:9px;letter-spacing:2px;color:#7fb0ff}
+
+body{max-width:980px;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cpolygon points='60,22 66,42 87,42 70,54 76,74 60,62 44,74 50,54 33,42 54,42' fill='none' stroke='%23ffffff' stroke-opacity='.05' stroke-width='2'/%3E%3C/svg%3E"),radial-gradient(ellipse at top,#1c3578,#0a1330 55%,#060b1f) fixed;color-scheme:dark}
+.hd{display:flex;align-items:center;gap:14px;justify-content:center;background:linear-gradient(135deg,rgba(20,38,95,.85),rgba(10,19,48,.85));border:1px solid rgba(127,176,255,.35);border-radius:16px;padding:12px 18px;margin:4px 0 12px;box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.hd h1{margin:0;font-size:24px;letter-spacing:2px;text-align:left}
+.hd .sub{color:var(--mut);font-size:12px;letter-spacing:1px;margin-top:2px}
+.steps{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:0 0 12px}
+.steps span{font-size:12px;padding:5px 12px;border-radius:99px;background:rgba(255,255,255,.07);color:var(--mut);border:1px solid transparent}
+.steps .on{background:linear-gradient(135deg,#2f6bff,#7a3cff);color:#fff;border-color:rgba(255,255,255,.3);box-shadow:0 0 12px rgba(80,90,255,.5)}
+.steps .dn2{color:#9be7a8}
+#app{background:rgba(8,16,44,.55);border:1px solid rgba(127,176,255,.2);border-radius:16px;padding:14px 16px 20px;backdrop-filter:blur(4px)}
+h2{font-size:18px;letter-spacing:.3px}
+input{outline:none}input:focus{box-shadow:0 0 0 3px rgba(127,176,255,.35)}
+.chip{box-shadow:0 1px 6px rgba(0,0,0,.25)}
+@media (max-width:560px){.hd h1{font-size:17px;letter-spacing:1px}.hd .sub{font-size:10px}body{padding:10px}#app{padding:10px}}
+.nop{pointer-events:none!important}
+.code{font-size:34px;letter-spacing:6px;font-weight:700;color:#ffd24a}
+.fxs{border:1px solid rgba(127,176,255,.3);border-radius:12px;padding:6px;margin:8px 0}
+.fx{display:flex;gap:14px;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px;align-items:center}
+.fx b:first-child{color:#7fb0ff;min-width:60px}.fx span{flex:1}
+.fx em{font-style:normal;font-size:12px;background:rgba(255,255,255,.1);padding:3px 8px;border-radius:6px}
+.fx.now{background:rgba(47,107,255,.2);border:1px solid #2f6bff;border-radius:8px}
+.nx{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid #c9a227;border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.04);margin:8px 0}
+.nx small{color:var(--mut);font-size:11px;letter-spacing:1px}
+.bk{border-radius:18px 18px 28px 28px;background:radial-gradient(circle at 50% 38%,#1f4bb8,#0a1a4a 70%);border:2px solid #7fb0ff;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;gap:8px;font-size:11px;letter-spacing:1px}.l .me{background:var(--hi);border-radius:4px;padding:3px 6px}
+</style><script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head><body>
+<header class="hd"><svg viewBox="0 0 60 70" width="46" height="54"><defs><linearGradient id="lg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd24a"/><stop offset="1" stop-color="#e0407a"/></linearGradient></defs><path d="M30 3l25 8v22c0 17-11 29-25 34C16 62 5 50 5 33V11z" fill="#0b1f55" stroke="url(#lg1)" stroke-width="3.5"/><polygon points="30,17 34.5,28.5 47,29.5 37.5,37.5 40.5,50 30,43 19.5,50 22.5,37.5 13,29.5 25.5,28.5" fill="#fff"/></svg><div><h1>CHAMPIONS NIGHT DRAFT</h1><div class="sub">UCL Edition · tüm zamanların kadroları · 36 takımlı lig</div></div></header>
+<div id="app"></div>
+<script>
+const P=`Kahn|Bayern|2001|GK|90
+Casillas|Real Madrid|2002|GK|89
+Neuer|Bayern|2013|GK|93
+Courtois|Real Madrid|2022|GK|92
+Buffon|Juventus|2015|GK|90
+Schmeichel|Man United|1999|GK|88
+Roberto Carlos|Real Madrid|2002|LB|90
+Maldini|Milan|2003|LB|91
+Alaba|Bayern|2020|LB|87
+Evra|Man United|2008|LB|85
+Robertson|Liverpool|2019|LB|87
+Cafu|Milan|2003|RB|89
+Lahm|Bayern|2013|RB|90
+Alexander-Arnold|Liverpool|2019|RB|89
+Dani Alves|Barcelona|2011|RB|90
+Zanetti|Inter|2010|RB|86
+Puyol|Barcelona|2009|CB|89
+Pique|Barcelona|2011|CB|88
+Ramos|Real Madrid|2014|CB|90
+Nesta|Milan|2003|CB|91
+Van Dijk|Liverpool|2019|CB|91
+Vidic|Man United|2008|CB|88
+Terry|Chelsea|2012|CB|88
+Thiago Silva|PSG|2020|CB|87
+Xavi|Barcelona|2011|CM|92
+Iniesta|Barcelona|2011|CM|92
+Pirlo|Milan|2007|CM|90
+Modric|Real Madrid|2018|CM|90
+Kroos|Real Madrid|2017|CM|90
+Zidane|Real Madrid|2002|CM|94
+Gerrard|Liverpool|2005|CM|90
+Lampard|Chelsea|2008|CM|89
+Scholes|Man United|1999|CM|88
+Busquets|Barcelona|2011|DM|89
+De Bruyne|Man City|2023|CM|93
+Seedorf|Milan|2003|CM|87
+Casemiro|Real Madrid|2018|DM|87
+Makelele|Real Madrid|2002|DM|88
+Keane|Man United|1999|DM|90
+Gattuso|Milan|2003|DM|86
+Kaka|Milan|2007|AM|93
+Sneijder|Inter|2010|AM|90
+Ozil|Real Madrid|2013|AM|88
+Riquelme|Villarreal|2006|AM|88
+Rivaldo|Barcelona|2000|AM|90
+Dida|Milan|2007|GK|85
+Valdes|Barcelona|2011|GK|84
+Lloris|Tottenham|2019|GK|83
+Reina|Liverpool|2005|GK|82
+Navas|Real Madrid|2016|GK|85
+Van der Sar|Man United|2008|GK|86
+Ashley Cole|Chelsea|2008|LB|86
+Abidal|Barcelona|2011|LB|82
+Zambrotta|Milan|2007|LB|82
+Coentrao|Real Madrid|2012|LB|79
+Kolarov|Man City|2012|LB|78
+Marcelo|Real Madrid|2014|LB|86
+G. Neville|Man United|1999|RB|82
+Maicon|Inter|2010|RB|87
+Carvajal|Real Madrid|2018|RB|86
+Sagna|Arsenal|2006|RB|82
+Rafinha|Bayern|2013|RB|80
+Azpilicueta|Chelsea|2012|RB|82
+Carragher|Liverpool|2005|CB|84
+Hyypia|Liverpool|2005|CB|83
+Lucio|Bayern|2001|CB|85
+Samuel|Inter|2010|CB|84
+Chiellini|Juventus|2015|CB|86
+Varane|Real Madrid|2018|CB|86
+Boateng|Bayern|2013|CB|84
+Ferdinand|Man United|2008|CB|88
+Mascherano|Barcelona|2011|DM|84
+Mikel|Chelsea|2012|DM|80
+Fernandinho|Man City|2018|DM|84
+Xabi Alonso|Bayern|2013|DM|87
+Essien|Chelsea|2008|CM|85
+Carrick|Man United|2008|CM|83
+Ballack|Bayern|2001|CM|86
+Park Ji-sung|Man United|2008|CM|80
+Senna|Villarreal|2006|CM|83
+Thiago|Bayern|2020|CM|86
+Fabinho|Liverpool|2019|CM|85
+Wijnaldum|Liverpool|2019|CM|82
+Isco|Real Madrid|2017|AM|86
+Deco|Barcelona|2006|AM|87
+Mata|Chelsea|2012|AM|83
+Coutinho|Liverpool|2018|AM|84
+Rooney|Man United|2008|AM|88
+Pedro|Barcelona|2011|LW|83
+Coman|Bayern|2020|LW|85
+Sterling|Man City|2018|LW|85
+Mane|Liverpool|2019|LW|89
+Di Maria|Real Madrid|2014|LW|86
+Nani|Man United|2008|LW|83
+Walcott|Arsenal|2006|RW|78
+Gnabry|Bayern|2020|RW|84
+Mahrez|Man City|2019|RW|85
+Kuyt|Liverpool|2008|RW|80
+Valencia|Man United|2012|RW|80
+J. Navas|Man City|2012|RW|78
+Torres|Chelsea|2012|ST|84
+Dzeko|Man City|2012|ST|83
+Inzaghi|Milan|2007|ST|85
+Crespo|Milan|2005|ST|85
+Giroud|Chelsea|2021|ST|80
+Firmino|Liverpool|2019|ST|84
+Mandzukic|Juventus|2015|ST|84
+Chicharito|Man United|2011|ST|80
+Cristiano Ronaldo|Man United|2008|LW|96
+Ribery|Bayern|2013|LW|89
+Vinicius Jr|Real Madrid|2022|LW|91
+Giggs|Man United|1999|LW|87
+Neymar|Barcelona|2015|LW|91
+Mbappe|PSG|2020|LW|91
+Messi|Barcelona|2011|RW|98
+Robben|Bayern|2013|RW|90
+Salah|Liverpool|2019|RW|90
+Beckham|Man United|1999|RW|86
+Figo|Real Madrid|2001|RW|89
+Bale|Real Madrid|2014|RW|89
+Raul|Real Madrid|2000|ST|90
+Shevchenko|Milan|2003|ST|91
+Henry|Arsenal|2006|ST|92
+Drogba|Chelsea|2012|ST|88
+Lewandowski|Bayern|2020|ST|95
+Benzema|Real Madrid|2022|ST|93
+Etoo|Inter|2010|ST|89
+Haaland|Man City|2023|ST|92
+Van Nistelrooy|Man United|2003|ST|89
+Oblak|Atletico|2016|GK|88
+Godin|Atletico|2014|CB|87
+Gabi|Atletico|2014|DM|85
+Koke|Atletico|2014|CM|85
+Griezmann|Atletico|2016|ST|89
+Diego Costa|Atletico|2014|ST|88
+Hummels|Dortmund|2013|CB|87
+Gotze|Dortmund|2013|AM|86
+Reus|Dortmund|2013|LW|87
+Gundogan|Dortmund|2013|CM|85
+Piszczek|Dortmund|2013|RB|81
+Sancho|Dortmund|2020|RW|85
+Bellingham|Dortmund|2022|CM|86
+Haaland|Dortmund|2021|ST|90
+Lewandowski|Dortmund|2013|ST|91
+Van der Sar|Ajax|1995|GK|90
+F. de Boer|Ajax|1995|CB|87
+Rijkaard|Ajax|1995|DM|88
+Davids|Ajax|1995|CM|86
+Litmanen|Ajax|1995|AM|87
+Overmars|Ajax|1995|LW|86
+Kluivert|Ajax|1995|ST|86
+De Ligt|Ajax|2019|CB|85
+Ziyech|Ajax|2019|RW|84
+De Jong|Ajax|2019|CM|85
+Vitor Baia|Porto|2004|GK|85
+Carvalho|Porto|2004|CB|86
+Pepe|Porto|2008|CB|84
+Deco|Porto|2004|AM|89
+Maniche|Porto|2004|CM|83
+Eusebio|Benfica|1962|ST|93
+Di Maria|Benfica|2010|LW|82
+Luisao|Benfica|2010|CB|82
+Matic|Benfica|2013|DM|83
+Mbappe|Monaco|2017|ST|88
+Bernardo Silva|Monaco|2017|RW|84
+Fabinho|Monaco|2017|DM|83
+Falcao|Monaco|2017|ST|85
+Lemar|Monaco|2017|LW|83
+Mendy|Monaco|2017|LB|80
+Totti|Roma|2007|AM|90
+De Rossi|Roma|2007|DM|86
+Salah|Roma|2018|RW|88
+Nainggolan|Roma|2018|CM|85
+Manolas|Roma|2018|CB|84
+Alisson|Roma|2018|GK|85
+Hamsik|Napoli|2012|CM|86
+Cavani|Napoli|2012|ST|88
+Lavezzi|Napoli|2012|LW|85
+Koulibaly|Napoli|2018|CB|87
+Kvaratskhelia|Napoli|2023|LW|88
+Osimhen|Napoli|2023|ST|89
+Di Lorenzo|Napoli|2023|RB|83
+Canizares|Valencia|2001|GK|85
+Ayala|Valencia|2001|CB|85
+Mendieta|Valencia|2001|RW|85
+Baraja|Valencia|2001|CM|82
+Villa|Valencia|2008|ST|87
+Muslera|Galatasaray|2013|GK|83
+Felipe Melo|Galatasaray|2013|DM|80
+Sneijder|Galatasaray|2013|AM|84
+Drogba|Galatasaray|2013|ST|83
+Burak Yilmaz|Galatasaray|2013|ST|80
+Cristiano Ronaldo|Real Madrid|2014|LW|97
+Cristiano Ronaldo|Juventus|2019|ST|91
+Messi|Barcelona|2015|RW|98
+Messi|PSG|2022|RW|88
+Neymar|PSG|2020|LW|90
+Zlatan|Inter|2009|ST|88
+Zlatan|Milan|2011|ST|90
+Zlatan|PSG|2014|ST|91
+Benzema|Real Madrid|2014|ST|88
+Benzema|Lyon|2008|ST|84
+Modric|Real Madrid|2022|CM|90
+Kroos|Bayern|2013|CM|84
+Ramos|PSG|2021|CB|82
+De Bruyne|Man City|2019|CM|90
+Salah|Liverpool|2022|RW|91
+Van Dijk|Liverpool|2022|CB|89
+Neuer|Bayern|2020|GK|92
+Casillas|Porto|2016|GK|80
+Henry|Barcelona|2009|LW|88
+Pirlo|Juventus|2015|CM|88
+Buffon|Juventus|2017|GK|91
+Ronaldinho|Barcelona|2006|AM|95
+Ronaldinho|Milan|2009|AM|84
+Pyatov|Shakhtar|2012|GK|78
+Srna|Shakhtar|2012|RB|80
+Fernandinho|Shakhtar|2012|DM|82
+Willian|Shakhtar|2012|RW|82
+Douglas Costa|Shakhtar|2012|LW|83
+Luiz Adriano|Shakhtar|2012|ST|82
+Mkhitaryan|Shakhtar|2014|AM|82
+Stojanovic|Crvena Zvezda|1991|GK|82
+Mihajlovic|Crvena Zvezda|1991|LB|84
+Belodedici|Crvena Zvezda|1991|CB|85
+Jugovic|Crvena Zvezda|1991|CM|85
+Prosinecki|Crvena Zvezda|1991|AM|88
+Savicevic|Crvena Zvezda|1991|LW|87
+Binic|Crvena Zvezda|1991|RW|82
+Pancev|Crvena Zvezda|1991|ST|87
+Taffarel|Galatasaray|2001|GK|84
+Popescu|Galatasaray|2001|CB|83
+Umit Davala|Galatasaray|2001|LB|81
+Emre Belozoglu|Galatasaray|2001|CM|82
+Hagi|Galatasaray|2001|AM|85
+Arif Erdem|Galatasaray|2001|RW|80
+Hakan Sukur|Galatasaray|2001|ST|86
+Chedjou|Galatasaray|2013|CB|79
+Eboue|Galatasaray|2013|RB|78
+Selcuk Inan|Galatasaray|2013|CM|79
+Hamit Altintop|Galatasaray|2013|CM|78
+Volkan Demirel|Fenerbahce|2008|GK|82
+Roberto Carlos|Fenerbahce|2008|LB|85
+Lugano|Fenerbahce|2008|CB|84
+Edu Dracena|Fenerbahce|2008|CB|80
+Gokhan Gonul|Fenerbahce|2008|RB|80
+Aurelio|Fenerbahce|2008|DM|82
+Appiah|Fenerbahce|2008|CM|80
+Alex|Fenerbahce|2008|AM|88
+Tuncay|Fenerbahce|2008|LW|83
+Semih Senturk|Fenerbahce|2008|ST|82
+Deivid|Fenerbahce|2008|ST|81
+Kezman|Fenerbahce|2008|ST|80
+Fabri|Besiktas|2017|GK|79
+Adriano|Besiktas|2017|LB|80
+Pepe|Besiktas|2017|CB|85
+Medel|Besiktas|2017|DM|83
+Atiba|Besiktas|2017|CM|80
+Oguzhan Ozyakup|Besiktas|2017|CM|79
+Talisca|Besiktas|2017|AM|84
+Quaresma|Besiktas|2017|RW|84
+Vagner Love|Besiktas|2017|ST|83
+Cenk Tosun|Besiktas|2017|ST|82
+Donnarumma|PSG|2025|GK|90
+Hakimi|PSG|2025|RB|90
+Marquinhos|PSG|2025|CB|88
+Nuno Mendes|PSG|2025|LB|88
+Vitinha|PSG|2025|CM|89
+Joao Neves|PSG|2025|CM|87
+Dembele|PSG|2025|RW|93
+Kvaratskhelia|PSG|2025|LW|89
+Onana|Inter|2023|GK|85
+Bastoni|Inter|2023|CB|85
+Dimarco|Inter|2023|LB|84
+Barella|Inter|2023|CM|88
+Calhanoglu|Inter|2023|CM|86
+Lautaro|Inter|2023|ST|88
+Edouard Mendy|Chelsea|2021|GK|86
+Chilwell|Chelsea|2021|LB|85
+Rudiger|Chelsea|2021|CB|86
+James|Chelsea|2021|RB|84
+Kante|Chelsea|2021|DM|89
+Jorginho|Chelsea|2021|CM|85
+Mount|Chelsea|2021|AM|84
+Werner|Chelsea|2021|LW|82
+Militao|Real Madrid|2022|CB|87
+Valverde|Real Madrid|2022|CM|86
+Rodrygo|Real Madrid|2022|RW|85
+Ferland Mendy|Real Madrid|2022|LB|85
+Rodri|Man City|2023|DM|91
+Ederson|Man City|2023|GK|89
+Dias|Man City|2023|CB|90
+Walker|Man City|2023|RB|86
+Foden|Man City|2023|LW|88
+Bernardo Silva|Man City|2023|RW|88
+Kimmich|Bayern|2020|DM|90
+Davies|Bayern|2020|LB|87
+Muller|Bayern|2020|AM|88
+Goretzka|Bayern|2020|CM|85
+Alisson|Liverpool|2019|GK|90
+Henderson|Liverpool|2019|CM|84
+Stam|Man United|1999|CB|89
+Yorke|Man United|1999|ST|89
+Sheringham|Man United|1999|ST|84
+Cruyff|Ajax|1972|AM|96
+Beckenbauer|Bayern|1975|CB|95
+Gerd Muller|Bayern|1975|ST|94
+Maier|Bayern|1975|GK|90
+Di Stefano|Real Madrid|1960|ST|95
+Puskas|Real Madrid|1960|ST|94
+Van Basten|Milan|1989|ST|94
+Gullit|Milan|1989|AM|91
+Baresi|Milan|1994|CB|92`.split('\n').map(l=>{const[n,c,y,p,o]=l.split('|');return{n,c,y,p,o:+o}});
+const AI=`Real Madrid 1960,Ajax 1995,Milan 1989,Bayern 1976,Liverpool 1978,Man United 1968,Inter 1964,Juventus 1996,Barcelona 2009,Real Madrid 2002,Chelsea 2012,Porto 2004,Dortmund 1997,Hamburg 1983,Benfica 1962,Celtic 1967,Forest 1979,Man City 2023,Liverpool 2019,Bayern 2013,Arsenal 2006,Inter 2010,PSG 2025,Atletico 2014,Monaco 2004,Valencia 2000,Leeds 2001,Marseille 1993,Steaua 1986,Crvena Zvezda 1991,Feyenoord 1970,Man United 1999,Real Madrid 2018,Barcelona 2015,Bayern 2020`.split(',');
+const F={'4-3-3':['GK','LB','CB','CB','RB','CM','CM','CM','LW','ST','RW'],'4-4-2':['GK','LB','CB','CB','RB','LW','CM','CM','RW','ST','ST'],'4-2-3-1':['GK','LB','CB','CB','RB','DM','DM','LW','AM','RW','ST'],'3-5-2':['GK','CB','CB','CB','LB','DM','CM','CM','RB','ST','ST'],'3-4-3':['GK','CB','CB','CB','LB','CM','CM','RB','LW','ST','RW']};
+let SL=[];
+Object.assign(F,{'4-1-4-1':['GK','LB','CB','CB','RB','DM','LW','CM','CM','RW','ST'],'5-3-2':['GK','LB','CB','CB','CB','RB','CM','CM','CM','ST','ST'],'4-1-2-1-2':['GK','LB','CB','CB','RB','DM','CM','CM','AM','ST','ST'],'4-5-1':['GK','LB','CB','CB','RB','LW','CM','CM','CM','RW','ST'],'3-4-1-2':['GK','CB','CB','CB','LB','CM','CM','RB','AM','ST','ST'],'4-3-2-1':['GK','LB','CB','CB','RB','CM','DM','CM','AM','AM','ST']});
+const FR={'4-3-3':[[8,9,10],[5,6,7],[1,2,3,4],[0]],'4-4-2':[[9,10],[5,6,7,8],[1,2,3,4],[0]],'4-2-3-1':[[10],[7,8,9],[5,6],[1,2,3,4],[0]],'3-5-2':[[9,10],[4,6,5,7,8],[1,2,3],[0]],'3-4-3':[[8,9,10],[4,5,6,7],[1,2,3],[0]]};
+Object.assign(FR,{'4-1-4-1':[[10],[6,7,8,9],[5],[1,2,3,4],[0]],'5-3-2':[[9,10],[6,7,8],[1,2,3,4,5],[0]],'4-1-2-1-2':[[9,10],[8],[6,7],[5],[1,2,3,4],[0]],'4-5-1':[[10],[5,6,7,8,9],[1,2,3,4],[0]],'3-4-1-2':[[9,10],[8],[4,5,6,7],[1,2,3],[0]],'4-3-2-1':[[10],[8,9],[5,6,7],[1,2,3,4],[0]]});
+const pitch=(k,pl)=>{const rows=FR[k],n=rows.length;let h='';rows.forEach((r,ri)=>{const y=12+ri*(76/(n-1));r.forEach((si,j)=>{const x=(j+1)/(r.length+1)*100,p=pl&&pl[si],pos=F[k][si];h+=`<div class="pd" style="left:${x}%;top:${y}%">${p?`${kit(p)}<span>${p.n.split(' ').pop()}</span><span class="r">${p.o}</span>`:`<div class="dot">${pos}</div>`}</div>`})});return `<div class="pitch">${h}</div>`};
+const CR={'Fenerbahce':['s','#f8d400','#0a2a5e','stripe','★'],'Besiktas':['c','#111111','#f5f5f5','stripe','✵'],'Shakhtar':['c','#f08a00','#111111','stripe','⚒'],'Crvena Zvezda':['s','#d3122a','#f5f5f5','stripe','★'],'Atletico':['s','#c8102e','#f5f5f5','stripe','♠'],'Dortmund':['c','#fde100','#111111','band','★'],'Ajax':['s','#f5f5f5','#d3122a','band','✶'],'Porto':['s','#1a5fb4','#f5f5f5','stripe','♔'],'Benfica':['c','#d3122a','#f5f5f5','ring','✵'],'Monaco':['s','#d3122a','#f5f5f5','half','♕'],'Roma':['c','#8a1538','#f2a900','ring','♖'],'Napoli':['s','#12a0d7','#f5f5f5','band','♘'],'Valencia':['s','#f5f5f5','#111111','half','♗'],'Galatasaray':['s','#a90432','#f5a800','half','★'],'Real Madrid':['s','#f5f5f5','#6b3fa0','band','♛'],'Barcelona':['s','#1d3f8f','#a50044','half','✦'],'Bayern':['c','#d3122a','#1a5fb4','diamond','★'],'Milan':['s','#d3122a','#111111','stripe','♞'],'Man United':['c','#d3122a','#111111','plain','♆'],'Liverpool':['s','#c8102e','#f5f5f5','plain','❖'],'Chelsea':['c','#034694','#f5f5f5','ring','♌'],'Inter':['c','#0a2a5e','#111111','stripe','★'],'Juventus':['s','#111111','#f5f5f5','stripe','♘'],'Arsenal':['s','#d3122a','#f5f5f5','band','✸'],'PSG':['c','#0a1d4a','#d3122a','band','♜'],'Man City':['c','#6cabdd','#f5f5f5','ring','⚓'],'Tottenham':['s','#0a1d4a','#f5f5f5','plain','♞'],'Villarreal':['s','#f5d90a','#1a5fb4','half','⚓']};
+const crest=(c,i)=>{const[sh,a,b,pt,sy]=CR[c]||['s','#555555','#999999','plain','★'],id='k'+i,path=sh=='s'?'<path d="M8 8h64v34q0 30-32 42Q8 72 8 42z"/>':'<circle cx="40" cy="45" r="36"/>';const pat={plain:'',half:`<rect x="40" y="0" width="40" height="90" fill="${b}"/>`,stripe:[0,1,2,3,4].map(k=>k%2?`<rect x="${k*16}" y="0" width="16" height="90" fill="${b}"/>`:'').join(''),band:`<rect x="0" y="36" width="80" height="18" fill="${b}"/>`,diamond:`<polygon points="40,6 74,45 40,84 6,45" fill="${b}"/>`,ring:`<circle cx="40" cy="45" r="28" fill="none" stroke="${b}" stroke-width="5"/>`}[pt];return `<svg viewBox="0 0 80 90" width="72" height="80"><defs><clipPath id="${id}">${path}</clipPath></defs><g clip-path="url(#${id})"><rect width="80" height="90" fill="${a}"/>${pat}</g>${path.replace('/>',' fill="none" stroke="#f5b700" stroke-width="3"/>')}<text x="40" y="57" font-size="30" text-anchor="middle" fill="#fff" stroke="#000" stroke-width="1.2" paint-order="stroke">${sy}</text></svg>`};
+function emblem(){
+  const cl=sh([...new Set(P.map(p=>p.c))]).slice(0,4);
+  app.innerHTML=`<h2>Amblemini seç</h2><div class="m">Seçtiğin kulübün 🧬 DNA puanı: aynı kulüpten oyuncu en yüksek, aynı ligden daha az, aynı bölgeden (Güney / Kuzey / Doğu Avrupa) en az puan verir.</div><div class="g">${cl.map((c,i)=>{return `<button class="c" data-c="${c}" style="text-align:center"><div style="margin:4px auto">${crest(c,i)}</div><b>${c}</b></button>`}).join('')}</div>`;
+  app.querySelectorAll('button.c').forEach(b=>b.onclick=()=>{club=b.dataset.c;draft()});
+}
+function pick(){
+  app.innerHTML=`<h2>Dizilişini seç</h2><div class="g">${sh(Object.keys(F)).slice(0,4).map(k=>`<button class="c" data-k="${k}"><div class="o">${k}</div>${pitch(k)}</button>`).join('')}</div>`;
+  app.querySelectorAll('button.c').forEach(b=>b.onclick=()=>{fname=b.dataset.k;SL=F[fname];draft()});
+}
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const pois=l=>{const L=Math.exp(-l);let k=0,p=1;do{k++;p*=Math.random()}while(p>L);return k-1};
+const play=(a,b)=>[pois(1.3*Math.exp((a.s-b.s)/18)),pois(1.3*Math.exp((b.s-a.s)/18))];
+const app=document.getElementById('app');
+let squad=[],used=new Set(),T=[],me,log=[],ko=null,club=null,fname='';
+
+const fig=pos=>{const gk=pos=='GK',df=['LB','CB','RB'].includes(pos),at=['LW','RW','ST'].includes(pos);return `<svg viewBox="0 0 60 80" width="54" height="72" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><circle cx="30" cy="12" r="7"/><path d="M30 19v28M30 26L14 40M30 26l16 14M30 47L18 72M30 47l12 25"/>${gk?'<circle cx="14" cy="40" r="5" fill="#f5b700" stroke="none"/><circle cx="46" cy="40" r="5" fill="#f5b700" stroke="none"/>':''}${df?'<path d="M23 29h14v8q0 6-7 9q-7-3-7-9z" fill="#1a56db" stroke="none"/>':''}${at?'<circle cx="46" cy="73" r="5" fill="#fff" stroke="currentColor" stroke-width="2"/>':''}</svg>`};
+const LG={'Real Madrid':['La Liga','G'],'Barcelona':['La Liga','G'],'Atletico':['La Liga','G'],'Valencia':['La Liga','G'],'Villarreal':['La Liga','G'],'Milan':['Serie A','G'],'Inter':['Serie A','G'],'Juventus':['Serie A','G'],'Roma':['Serie A','G'],'Napoli':['Serie A','G'],'Porto':['Primeira Liga','G'],'Benfica':['Primeira Liga','G'],'Galatasaray':['Super Lig','D'],'Fenerbahce':['Super Lig','D'],'Besiktas':['Super Lig','D'],'Man United':['Premier League','K'],'Liverpool':['Premier League','K'],'Chelsea':['Premier League','K'],'Arsenal':['Premier League','K'],'Man City':['Premier League','K'],'Tottenham':['Premier League','K'],'Bayern':['Bundesliga','K'],'Dortmund':['Bundesliga','K'],'PSG':['Ligue 1','K'],'Monaco':['Ligue 1','K'],'Lyon':['Ligue 1','K'],'Ajax':['Eredivisie','K'],'Shakhtar':['Ukrayna Ligi','D'],'Crvena Zvezda':['Sirbistan Ligi','D']};
+const RG={G:'Güney Avrupa',K:'Kuzey Avrupa',D:'Doğu Avrupa'};
+const DP=[0,.2,.4,.7];
+const tm=()=>{const n=squad.length,avg=squad.reduce((s,p)=>s+p.o,0)/11,chem=squad.reduce((s,p)=>s+DP[dt(p)],0);return{avg:Math.round(avg*10)/10,chem:Math.round(chem*10)/10,tot:Math.round((avg+chem)*10)/10,pct:Math.min(100,Math.round(chem/7.7*100))}};
+const tmHTML=()=>{const t=tm();return `<div class="tb"><span class="chip">⭐ TAKIM: <b>${t.tot}</b> <small>(${t.avg} + ${t.chem} DNA)</small></span><span class="chip">🧬 DNA UYUMU <b>${t.pct}/100</b><i class="bar"><u style="width:${t.pct}%"></u></i></span></div>`};
+const star=(cx,cy,R,f)=>{let pts='';for(let i=0;i<10;i++){const r=i%2?R*.4:R,a=-Math.PI/2+i*Math.PI/5;pts+=(cx+r*Math.cos(a)).toFixed(1)+','+(cy+r*Math.sin(a)).toFixed(1)+' '}return `<polygon points="${pts}" fill="${f}"/>`};
+const ball=`<svg viewBox="0 0 100 100" width="76" height="76"><circle cx="50" cy="50" r="46" fill="#fff"/>${star(50,50,20,'#0a1a4a')}${[0,1,2,3,4].map(i=>{const a=-Math.PI/2+i*2*Math.PI/5;return star(50+34*Math.cos(a),50+34*Math.sin(a),9,'#1f4bb8')}).join('')}</svg>`;
+const dt=p=>{const a=LG[p.c],b=LG[club];return !a||!b?0:p.c==club?3:a[0]==b[0]?2:a[1]==b[1]?1:0};
+const TN={};[[5,'Drogba,Etoo,Kante,Essien,Eboue,Chedjou,Koulibaly,Nuno Mendes,Edouard Mendy,Ferland Mendy,Mendy,Mane,Osimhen,Rudiger,Onana,Van Dijk,Makelele,Henry,Eusebio,Maicon,Seedorf,Gullit,Rijkaard,Boateng,Lemar,Yorke,Appiah,Aurelio,Valencia,Dani Alves,Cafu,Lucio'],[4,'Alaba,Davies,Dembele,Vinicius Jr,Mbappe,Ronaldinho,Kluivert,Davids,Sterling,Coman,Sagna,Ashley Cole,Nani,Evra,Dida,Walker,James,Chilwell,Sancho,Fabinho,Roberto Carlos,Rivaldo,Rodrygo,Militao,Fernandinho,Vagner Love,Adriano,Edu Dracena'],[3,'Salah,Mahrez,Ziyech,Hakimi,Marquinhos,Casemiro,Thiago Silva,Taffarel,Douglas Costa,Talisca,Felipe Melo,Gnabry,Alexander-Arnold,Dias,Ederson,Willian,Luiz Adriano,Benzema,Medel,Lugano,Deivid,Alex,Bellingham,Walcott,Pepe,Abidal'],[2,'Neymar,Chicharito,Alisson,Kaka,Di Maria,Messi,Cristiano Ronaldo,Zlatan,Diego Costa,Cavani,Falcao,Calhanoglu,Quaresma,Muslera,Tuncay,Hakan Sukur,Burak Yilmaz,Emre Belozoglu,Selcuk Inan,Hamit Altintop,Gundogan,Rodri,Lautaro,Godin,Valverde,Park Ji-sung,Bernardo Silva,Arif Erdem,Umit Davala,Cenk Tosun,Gokhan Gonul,Semih Senturk,Volkan Demirel,Rafinha,Mkhitaryan,Mascherano,Samuel,Lavezzi,Insigne']].forEach(([t,s])=>s.split(',').forEach(n=>TN[n]=t));
+const kit=p=>{const gk=p.p=='GK',[sh,a0,b0,pt]=CR[p.c]||['s','#555555','#999999','plain'],a=gk?'#2a9d4a':a0,b=gk?'#1b5e2b':b0,h=[...p.n].reduce((s,c)=>(s*31+c.charCodeAt(0))|0,7),tn=TN[p.n]||1,sk=['#f6d5b8','#e8b88a','#c68642','#9c6232','#6b4226'][tn-1],hr=tn>=4?'#1b1b1b':tn==3?'#2a1a0e':['#222222','#5a3a1e','#d9b44a','#8a2b0e'][Math.abs(h>>3)%4],sho=!gk&&a=='#f5f5f5'?'#f5f5f5':'#222222',st='stroke="#222" stroke-width="1.4"';
+  const pat=gk?'':pt=='stripe'?`<rect x="24" y="30" width="4" height="20" fill="${b}"/><rect x="32" y="30" width="4" height="20" fill="${b}"/>`:pt=='band'?`<rect x="20" y="38" width="20" height="5" fill="${b}"/>`:pt=='half'?`<rect x="30" y="30" width="10" height="20" fill="${b}"/>`:'';
+  const hand=gk?`fill="#d9e2c9" ${st}`:`fill="${sk}" ${st}`,hs=gk?5:3.5;
+  return `<svg viewBox="0 0 60 80" width="64" height="86"><rect x="22" y="58" width="6" height="13" fill="${a}" ${st}/><rect x="32" y="58" width="6" height="13" fill="${a}" ${st}/><ellipse cx="24" cy="74" rx="7" ry="3.5" fill="#222"/><ellipse cx="36" cy="74" rx="7" ry="3.5" fill="#222"/><rect x="21" y="50" width="18" height="10" rx="2" fill="${sho}" ${st}/><rect x="13" y="31" width="8" height="15" rx="3.5" fill="${a}" ${st}/><rect x="39" y="31" width="8" height="15" rx="3.5" fill="${a}" ${st}/><circle cx="17" cy="49" r="${hs}" ${hand}/><circle cx="43" cy="49" r="${hs}" ${hand}/><rect x="20" y="30" width="20" height="21" rx="4" fill="${a}" ${st}/>${pat}<circle cx="30" cy="18" r="11" fill="${sk}" ${st}/><path d="M19 17q0-12 11-12t11 12q-4-6-11-6t-11 6z" fill="${hr}" ${st}/><circle cx="26" cy="20" r="1.4" fill="#222"/><circle cx="34" cy="20" r="1.4" fill="#222"/><path d="M27 25q3 2.5 6 0" fill="none" ${st}/></svg>`};
+const tr=p=>p.o>=93?'leg':p.o>=89?'gold':p.o>=85?'silver':'bronze';
+function wsh(a,n){a=[...a];const r=[];while(r.length<n&&a.length){const w=a.map(p=>(p.o>=93?.1:p.o>=89?.3:p.o>=85?1:3)*[1,.8,.6,.35][dt(p)]);let x=Math.random()*w.reduce((s,v)=>s+v,0),i=0;while(i<a.length-1&&x>w[i]){x-=w[i];i++}r.push(a.splice(i,1)[0])}return r}
+function draft(){
+  if(!club)return emblem();
+  if(!SL.length)return pick();
+  const st=squad.length;
+  if(st==11){return done()}
+  const opts=wsh(P.filter(p=>p.p==SL[st]&&!used.has(p.n)),4);
+  app.innerHTML=`<h2>Seçim ${st+1}/11 – ${SL[st]} seç <span class="m">(Amblem: ${club})</span></h2>${tmHTML()}<div class="g">${opts.map((p,i)=>`<button class="c fl" data-i="${i}" style="--d:${i*.6+.3}s"><div class="inn"><div class="bk">${ball}<b>CHAMPIONS<br>NIGHT DRAFT</b><small>★ UCL EDITION ★</small></div><div class="ft pc ${tr(p)} dna${dt(p)}"><div class="ic">${kit(p)}</div><div class="o">${p.o}</div><b>${p.n}</b><div class="m">${p.c} · ${p.y} · ${p.p}</div>${p.o>=93?'<div><b>⭐ EFSANE</b></div>':''}${dt(p)?`<div class="dn">🧬</div>`:''}</div></div></button>`).join('')}</div>
+  <h2>Kadron</h2>${pitch(fname,squad)}`;
+  app.querySelectorAll('button.c').forEach(b=>b.onclick=()=>{const p=opts[b.dataset.i];squad.push(p);used.add(p.n);draft()});
+}
+function done(){
+  const avg=Math.round(squad.reduce((a,p)=>a+p.o,0)/11*10)/10,n=squad.filter(p=>p.c==club).length,chem=Math.round(squad.reduce((s,p)=>s+DP[dt(p)],0)*10)/10,s=Math.round((avg+chem)*10)/10;
+  app.innerHTML=`<h2>Kadro hazır – Güç: ${s}</h2><div class="m">Ortalama ${avg} + DNA ${chem} (${club}: ${n} oyuncu)</div>${tmHTML()}${pitch(fname,squad)}<button class="b" id="go">Lig aşamasını oyna</button>`;
+  document.getElementById('go').onclick=()=>league2(s);
+}
+function mk(name,s){return{name,s,pts:0,gf:0,ga:0,w:0,d:0,l:0,pl:0}}
+function league(s){
+  me=mk('SENİN TAKIMIN',s);
+  T=[me,...AI.map(n=>mk(n,74+Math.random()*16))];
+  const seen=new Set();log=[];
+  for(let r=1;r<=8;r++){
+    let pairs,ok=false;
+    for(let t=0;t<500&&!ok;t++){
+      const o=sh(T);pairs=[];ok=true;
+      for(let i=0;i<36;i+=2){const k=[T.indexOf(o[i]),T.indexOf(o[i+1])].sort().join('-');if(seen.has(k)){ok=false;break}pairs.push([o[i],o[i+1],k])}
+    }
+    pairs.forEach(([a,b,k])=>{seen.add(k);const[x,y]=play(a,b);
+      [[a,x,y],[b,y,x]].forEach(([t,f,g])=>{t.gf+=f;t.ga+=g;t.pl++;if(f>g){t.pts+=3;t.w++}else if(f==g){t.pts++;t.d++}else t.l++});
+      if(a==me||b==me)log.push(`Hafta ${r}: ${a.name} ${x}-${y} ${b.name}`)});
+  }
+  T.sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf);
+  const rank=T.indexOf(me)+1;
+  app.innerHTML=`<h2>Lig aşaması bitti – ${rank}. sıra</h2><div class="m">İlk 8: son 16 · 9-24: play-off · 25-36: elendi</div>
+  <div class="t"><table><tr><th>#</th><th>Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>Av</th><th>P</th></tr>${T.map((t,i)=>`<tr class="${t==me?'me':''} ${i==7?'q8':''} ${i==23?'q24':''}"><td>${i+1}</td><td>${t.name}</td><td>${t.pl}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf-t.ga}</td><td><b>${t.pts}</b></td></tr>`).join('')}</table></div>
+  <h2>Maçların</h2><div class="l">${log.map(x=>`<div>${x}</div>`).join('')}</div>
+  <button class="b" id="ko">Eleme turlarına geç</button>`;
+  document.getElementById('ko').onclick=()=>{ko={stage:0,top:T.slice(0,8),alive:T.slice(8,24)};kor()};
+}
+function nm(t){return t==me?`<b>${t.name}</b>`:t.name}
+let rounds=[],wk=0;
+function league2(s){
+  me=mk('SENİN TAKIMIN',s);
+  T=[me,...AI.map(n=>mk(n,74+Math.random()*16))];
+  const seen=new Set();rounds=[];wk=0;log=[];
+  for(let r=0;r<8;r++){
+    let pairs,ok=false;
+    for(let t=0;t<800&&!ok;t++){
+      const o=sh(T);pairs=[];ok=true;
+      for(let i=0;i<36;i+=2){const k=[T.indexOf(o[i]),T.indexOf(o[i+1])].sort().join('-');if(seen.has(k)){ok=false;break}pairs.push([o[i],o[i+1],k])}
+    }
+    pairs.forEach(p=>seen.add(p[2]));rounds.push(pairs);
+  }
+  lv();
+}
+function simW(){
+  rounds[wk].forEach(([a,b])=>{const[x,y]=play(a,b);[[a,x,y],[b,y,x]].forEach(([t,f,g])=>{t.gf+=f;t.ga+=g;t.pl++;if(f>g){t.pts+=3;t.w++}else if(f==g){t.pts++;t.d++}else t.l++});if(a==me||b==me)log.push({x,y})});
+  wk++;
+}
+function lv(){
+  const S=[...T].sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf),rank=S.indexOf(me)+1;
+  const fx=rounds.map((r,i)=>{const p=r.find(q=>q[0]==me||q[1]==me),L=log[i];return `<div class="fx ${i==wk?'now':''}"><b>Hafta ${i+1}</b><span>${nm(p[0])} ${L?'<b>'+(p[0]==me?L.x+'-'+L.y:L.y+'-'+L.x)+'</b>':'vs'} ${nm(p[1])}</span><em>${L?'Oynandı':i==wk?'Sıradaki':'Bekliyor'}</em></div>`}).join('');
+  const cur=wk<8?rounds[wk].find(q=>q[0]==me||q[1]==me):null;
+  app.innerHTML=`<h2>Lig Aşaması · Hafta ${Math.min(wk+1,8)}/8 <span class="chip">${wk}/8 hafta simüle edildi</span></h2><div class="m">İlk 8: doğrudan Son 16 · 9-24: Play-off · 25-36: elendi</div>`+(cur?`<div class="nx"><div><small>SIRADAKİ HAFTA · HAFTA ${wk+1}</small><div>${nm(cur[0])} vs ${nm(cur[1])}</div></div><div><button class="b" id="sw">⚽ Haftayı Simüle Et</button> <button class="b" id="sa" style="background:#334">Kalan haftaları hızlı simüle et</button></div></div>`:`<div class="nx"><div><small>LİG AŞAMASI BİTTİ</small><div>${rank}. sırada bitirdin</div></div><button class="b" id="ko">Eleme turlarına geç</button></div>`)+`<h2>Fikstürün</h2><div class="fxs">${fx}</div><h2>Puan Durumu (36 Takım)</h2><div class="t"><table><tr><th>#</th><th>Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>Av</th><th>P</th></tr>${S.map((t,i)=>`<tr class="${t==me?'me':''} ${i==7?'q8':''} ${i==23?'q24':''}"><td>${i+1}</td><td>${t.name}</td><td>${t.pl}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf-t.ga}</td><td><b>${t.pts}</b></td></tr>`).join('')}</table></div>`;
+  const g=id=>document.getElementById(id);
+  if(g('sw')){g('sw').onclick=()=>{simW();lv()};g('sa').onclick=()=>{while(wk<8)simW();lv()}}
+  else g('ko').onclick=()=>{ko={stage:0,top:S.slice(0,8),alive:S.slice(8,24)};kor2()};
+}
+function kor2(){
+  const N=['Play-off','Son 16','Çeyrek final','Yarı final','Final'],s=ko.stage;
+  if(!ko.pairs){
+    let pr=[];
+    if(s==0){const a=ko.alive;for(let i=0;i<8;i++)pr.push([a[i],a[15-i]])}
+    else if(s==1){const w=sh(ko.alive);pr=ko.top.map((t,i)=>[t,w[i]])}
+    else{const w=sh(ko.alive);for(let i=0;i<w.length;i+=2)pr.push([w[i],w[i+1]])}
+    pr.sort((p,q)=>(q.includes(me)?1:0)-(p.includes(me)?1:0));
+    ko.pairs=pr;ko.res=pr.map(()=>null);
+  }
+  const done=ko.res.every(r=>r),inR=ko.pairs.some(p=>p.includes(me));
+  app.innerHTML=`<h2>${N[s]} <span class="chip">${s<4?'iki maç':'tek maç'}</span></h2><div class="m">${inR?'Takımın bu turda!':'Takımın elendi, turnuvayı izliyorsun.'}</div>`+(done?'':`<button class="b" id="qa" style="background:#334">Turu hızlı simüle et</button>`)+`<div class="fxs">${ko.pairs.map((p,i)=>{const r=ko.res[i];return `<div class="fx ${p.includes(me)?'now':''}"><span>${nm(p[0])} vs ${nm(p[1])}${r?'<br><small class="m">'+r.t+'</small>':''}</span>${r?`<em>${nm(r.w)} ✔</em>`:`<button class="b" data-m="${i}" style="margin:0">⚽ Simüle Et</button>`}</div>`}).join('')}</div>`+(done?(s==4?`<h2>🏆 Şampiyon: ${nm(ko.res[0].w)}</h2><button class="b" onclick="location.reload()">Yeni draft</button>`:`<button class="b" id="nx">Sonraki tur: ${N[s+1]}</button>`):'');
+  app.querySelectorAll('button[data-m]').forEach(b=>b.onclick=()=>{const i=+b.dataset.m,[w,t]=tie(ko.pairs[i][0],ko.pairs[i][1],s==4);ko.res[i]={w,t};kor2()});
+  const q=document.getElementById('qa');if(q)q.onclick=()=>{ko.pairs.forEach((p,i)=>{if(!ko.res[i]){const[w,t]=tie(p[0],p[1],s==4);ko.res[i]={w,t}}});kor2()};
+  const nx=document.getElementById('nx');if(nx)nx.onclick=()=>{ko.alive=ko.res.map(r=>r.w);ko.stage++;ko.pairs=null;kor2()};
+}
+function tie(a,b,single){
+  let txt,ga,gb;
+  if(single){[ga,gb]=play(a,b);txt=`${a.name} ${ga}-${gb} ${b.name}`}
+  else{const[x,y]=play(a,b),[u,v]=play(b,a);ga=x+v;gb=y+u;txt=`${a.name} ${x}-${y} ${b.name} | ${b.name} ${u}-${v} ${a.name} (toplam ${ga}-${gb})`}
+  if(ga==gb){const w=Math.random()<.5+(a.s-b.s)/100;return[w?a:b,txt+` → penaltılar: ${(w?a:b).name}`]}
+  return[ga>gb?a:b,txt]
+}
+function kor(){
+  const N=['Play-off','Son 16','Çeyrek final','Yarı final','Final'];
+  const s=ko.stage;let pairs=[];
+  if(s==0){const a=ko.alive;for(let i=0;i<8;i++)pairs.push([a[i],a[15-i]])}
+  else if(s==1){const w=sh(ko.alive);pairs=ko.top.map((t,i)=>[t,w[i]])}
+  else{const w=sh(ko.alive);for(let i=0;i<w.length;i+=2)pairs.push([w[i],w[i+1]])}
+  const res=pairs.map(([a,b])=>tie(a,b,s==4));
+  ko.alive=res.map(r=>r[0]);ko.stage++;
+  const meIn=ko.alive.includes(me);
+  app.innerHTML=`<h2>${N[s]}</h2><div class="l">${res.map(r=>`<div class="${r[1].includes('SENİN')?'me':''}">${r[1]}</div>`).join('')}</div>`+
+  (s==4?`<h2>🏆 Şampiyon: ${ko.alive[0].name}</h2><button class="b" onclick="location.reload()">Yeni draft</button>`:`<div>${meIn?'Bir üst tura çıktın!':'Elendin.'}</div><button class="b" id="n">${N[s+1]}</button>`);
+  if(s<4)document.getElementById('n').onclick=kor;
+}
+/* ===== Çevrimiçi oda sistemi (PeerJS · host yetkili) ===== */
+const NET={host:false,me:'p0',peer:null,conn:null,conns:{},n:0};
+let S=null,FV=-1,errMsg='',myName=(()=>{try{return localStorage.getItem('cnd_name')||''}catch(e){return ''}})();
+const g=id=>document.getElementById(id),Q=s=>app.querySelectorAll(s);
+const clean=s=>String(s||'').replace(/[<>&"'`]/g,'').trim().slice(0,14);
+const dtc=(p,c)=>{const a=LG[p.c],b=LG[c];return !a||!b?0:p.c==c?3:a[0]==b[0]?2:a[1]==b[1]?1:0};
+const wi=(idx,n,c)=>{const a=[...idx],r=[];while(r.length<n&&a.length){const w=a.map(i=>{const p=P[i];return (p.o>=93?.1:p.o>=89?.3:p.o>=85?1:3)*[1,.8,.6,.35][dtc(p,c)]});let x=Math.random()*w.reduce((s,v)=>s+v,0),j=0;while(j<a.length-1&&x>w[j]){x-=w[j];j++}r.push(a.splice(j,1)[0])}return r};
+const tmx=(sq,c)=>{const o=sq.map(i=>P[i]),avg=o.reduce((s,p)=>s+p.o,0)/11,chem=o.reduce((s,p)=>s+DP[dtc(p,c)],0);return{avg:Math.round(avg*10)/10,chem:Math.round(chem*10)/10,tot:Math.round((avg+chem)*10)/10,pct:Math.min(100,Math.round(chem/7.7*100))}};
+const tmb=t=>`<div class="tb"><span class="chip">⭐ TAKIM: <b>${t.tot}</b> <small>(${t.avg} + ${t.chem} DNA)</small></span><span class="chip">🧬 DNA UYUMU <b>${t.pct}/100</b><i class="bar"><u style="width:${t.pct}%"></u></i></span></div>`;
+const GRID='style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))"';
+const INP='style="display:block;width:100%;box-sizing:border-box;margin:6px 0;padding:10px;border-radius:8px;border:1px solid var(--ac);background:var(--card);color:var(--fg);font-size:15px"';
+
+/* ---- bağlantı ---- */
+function send(m){if(NET.host)hostMsg(m,NET.me);else if(NET.conn&&NET.conn.open)NET.conn.send(m)}
+function bc(){Object.values(NET.conns).forEach(c=>{try{c.send({t:'s',S})}catch(e){}});render()}
+function newState(name){S={ph:'lobby',code:'',pl:[{id:'p0',name,club:null,fname:'',sq:[],eo:[],fo:[]}],tot:0,opts:[]};NET.n=0;NET.conns={}}
+function solo(name){NET.host=true;NET.me='p0';newState(name);startSetup()}
+function mkRoom(name){
+  if(typeof Peer=='undefined'){errMsg='Çevrimiçi kütüphane yüklenemedi (internet gerekli).';return render()}
+  NET.host=true;NET.me='p0';newState(name);
+  const tryCode=()=>{
+    const code=[...Array(5)].map(()=>'ABCDEFGHJKMNPQRSTUVWXYZ23456789'[Math.random()*31|0]).join('');
+    const pr=new Peer('cnd26-'+code);NET.peer=pr;
+    const to=setTimeout(()=>{errMsg='Sunucuya bağlanılamadı. İnternetini kontrol et. (Çevrimiçi oyun için sayfayı kendi bilgisayarında dosya olarak aç.)';S=null;render()},9000);
+    pr.on('open',()=>{clearTimeout(to);errMsg='';S.code=code;render()});
+    pr.on('error',e=>{clearTimeout(to);if(e.type=='unavailable-id')return tryCode();errMsg='Bağlantı hatası: '+e.type;S=null;render()});
+    pr.on('connection',c=>{
+      c.on('data',m=>{
+        if(m.t=='join'){
+          if(!S||S.ph!='lobby'||S.pl.length>=4){c.send({t:'err',m:!S||S.ph!='lobby'?'Oyun zaten başladı.':'Oda dolu (en fazla 4 kişi).'});setTimeout(()=>c.close(),400);return}
+          const id='p'+(++NET.n);c._id=id;NET.conns[id]=c;
+          S.pl.push({id,name:clean(m.name)||'Oyuncu '+(S.pl.length+1),club:null,fname:'',sq:[],eo:[],fo:[]});
+          c.send({t:'you',id});bc();
+        }else if(c._id)hostMsg(m,c._id);
+      });
+      c.on('close',()=>{const id=c._id;if(!id||!S)return;delete NET.conns[id];const p=S.pl.find(x=>x.id==id);if(!p)return;if(S.ph=='lobby')S.pl=S.pl.filter(x=>x!=p);else{p.off=true;autoAll()}bc()});
+    });
+  };
+  tryCode();
+}
+function joinRoom(code,name){
+  if(typeof Peer=='undefined'){errMsg='Çevrimiçi kütüphane yüklenemedi (internet gerekli).';return render()}
+  code=String(code||'').toUpperCase().trim();if(code.length!=5){errMsg='Oda kodu 5 karakter olmalı.';return render()}
+  NET.host=false;NET.me='';errMsg='Odaya bağlanılıyor...';render();
+  const pr=new Peer();NET.peer=pr;
+  const fail=m=>{clearTimeout(to);errMsg=m;S=null;render()};
+  const to=setTimeout(()=>fail('Bağlanılamadı. Kodu ve internetini kontrol et.'),12000);
+  pr.on('open',()=>{
+    const c=pr.connect('cnd26-'+code,{serialization:'json',reliable:true});NET.conn=c;
+    c.on('open',()=>{clearTimeout(to);c.send({t:'join',name})});
+    c.on('data',m=>{if(m.t=='you')NET.me=m.id;else if(m.t=='s'){errMsg='';S=m.S;render()}else if(m.t=='err')fail(m.m)});
+    c.on('close',()=>{if(S)fail('Host ile bağlantı koptu.')});
+  });
+  pr.on('error',e=>fail(e.type=='peer-unavailable'?'Böyle bir oda bulunamadı.':'Bağlantı hatası: '+e.type));
+}
+
+/* ---- host: oyun mantığı ---- */
+const cur=()=>{const n=S.pl.length,r=S.tot/n|0,k=S.tot%n;return S.pl[r%2?n-1-k:k]};
+function genOpts(){const p=cur(),pos=F[p.fname][p.sq.length],have=new Set(p.sq.map(i=>P[i].n));return wi(P.map((_,i)=>i).filter(i=>P[i].p==pos&&!have.has(P[i].n)),4,p.club)}
+function startSetup(){
+  const cl=sh([...new Set(P.map(p=>p.c))]);
+  S.pl.forEach((p,k)=>{p.eo=cl.slice(k*4,k*4+4);p.fo=sh(Object.keys(F)).slice(0,4);p.club=null;p.fname='';p.sq=[]});
+  S.ph='setup';autoAll();bc();
+}
+function autoAll(){
+  if(S.ph=='setup'){
+    S.pl.forEach(p=>{if(p.off){p.club=p.club||p.eo[0];p.fname=p.fname||p.fo[0]}});
+    if(S.pl.every(p=>p.club&&p.fname)){S.ph='draft';S.tot=0;S.opts=genOpts()}
+  }
+  while(S.ph=='draft'&&cur().off)pk(S.opts[0]);
+}
+function pk(idx){cur().sq.push(idx);S.tot++;if(S.tot>=11*S.pl.length){S.ph='ready';S.opts=[]}else S.opts=genOpts()}
+function mkRounds(){
+  const seen=new Set(),R=[];
+  for(let r=0;r<8;r++){
+    let pairs=null;
+    for(let t=0;t<800&&!pairs;t++){
+      const o=sh([...Array(36).keys()]),pr=[];let ok=true;
+      for(let i=0;i<36;i+=2){const k=[o[i],o[i+1]].sort((a,b)=>a-b).join('-');if(seen.has(k)){ok=false;break}pr.push([o[i],o[i+1],k])}
+      if(ok)pairs=pr;
+    }
+    if(!pairs)return null;
+    pairs.forEach(p=>seen.add(p[2]));R.push(pairs.map(p=>[p[0],p[1]]));
+  }
+  return R;
+}
+function lstart(){
+  const n=S.pl.length;
+  S.gt=S.pl.map(p=>{const t=mk(p.name,tmx(p.sq,p.club).tot);t.h=p.id;return t});
+  sh(AI).slice(0,36-n).forEach(x=>S.gt.push(mk(x,74+Math.random()*16)));
+  let R=null;while(!R)R=mkRounds();
+  S.gr=R;S.gw=0;S.gl=[];S.ph='league';bc();
+}
+function simW(){
+  S.gr[S.gw].forEach(([a,b])=>{const A=S.gt[a],B=S.gt[b],[x,y]=play(A,B);[[A,x,y],[B,y,x]].forEach(([t,f,q])=>{t.gf+=f;t.ga+=q;t.pl++;if(f>q){t.pts+=3;t.w++}else if(f==q){t.pts++;t.d++}else t.l++});if(A.h||B.h)S.gl.push({w:S.gw,a,b,x,y})});
+  S.gw++;
+}
+const rank=()=>S.gt.map((_,i)=>i).sort((a,b)=>{const A=S.gt[a],B=S.gt[b];return B.pts-A.pts||(B.gf-B.ga)-(A.gf-A.ga)||B.gf-A.gf});
+function startKO(){const o=rank();S.ko={st:0,top:o.slice(0,8),al:o.slice(8,24),pr:null,rs:null};S.ph='ko';bldK();bc()}
+function bldK(){
+  const k=S.ko,s=k.st;let pr=[];
+  if(s==0){for(let i=0;i<8;i++)pr.push([k.al[i],k.al[15-i]])}
+  else if(s==1){const w=sh(k.al);pr=k.top.map((t,i)=>[t,w[i]])}
+  else{const w=sh(k.al);for(let i=0;i<w.length;i+=2)pr.push([w[i],w[i+1]])}
+  const hm=p=>S.gt[p[0]].h||S.gt[p[1]].h?1:0;
+  pr.sort((p,q)=>hm(q)-hm(p));k.pr=pr;k.rs=pr.map(()=>null);
+}
+function simK(i){const k=S.ko,[a,b]=k.pr[i],[w,t]=tie(S.gt[a],S.gt[b],k.st==4);k.rs[i]={w:w==S.gt[a]?a:b,t}}
+function hostMsg(m,pid){
+  const p=S.pl.find(x=>x.id==pid);if(!p)return;
+  if(m.t=='start'&&pid=='p0'&&S.ph=='lobby')startSetup();
+  else if(m.t=='club'&&S.ph=='setup'&&!p.club&&p.eo.includes(m.c)){p.club=m.c;autoAll();bc()}
+  else if(m.t=='form'&&S.ph=='setup'&&!p.fname&&p.fo.includes(m.k)){p.fname=m.k;autoAll();bc()}
+  else if(m.t=='pick'&&S.ph=='draft'&&cur()==p&&m.n==S.tot&&S.opts[m.i]!=null){pk(S.opts[m.i]);autoAll();bc()}
+  else if(m.t=='lg'&&S.ph=='ready')lstart();
+  else if(m.t=='simw'&&S.ph=='league'&&m.w==S.gw&&S.gw<8){simW();bc()}
+  else if(m.t=='simA'&&S.ph=='league'&&S.gw<8){while(S.gw<8)simW();bc()}
+  else if(m.t=='tokm'&&S.ph=='league'&&S.gw>=8)startKO();
+  else if(S.ph=='ko'&&S.ko.st==m.st){
+    const k=S.ko;
+    if(m.t=='simm'&&k.rs[m.i]===null){simK(m.i);bc()}
+    else if(m.t=='simk'){k.rs.forEach((r,i)=>{if(!r)simK(i)});bc()}
+    else if(m.t=='nk'&&k.rs.every(r=>r)&&k.st<4){k.al=k.rs.map(r=>r.w);k.st++;bldK();bc()}
+  }
+}
+
+/* ---- ekranlar ---- */
+function render(){
+  if(!S)return menu();
+  ({lobby:rLobby,setup:rSetup,draft:rDraft,ready:rReady,league:rLeague,ko:rKo}[S.ph])();
+}
+function menu(){
+  const on=typeof Peer!='undefined';
+  app.innerHTML=`<h2>Oyuncu adın</h2><input id="nmI" value="${myName}" maxlength="14" placeholder="Adın" ${INP}><h2>Nasıl oynayacaksın?</h2><div class="g"><button class="c" id="b1" style="text-align:center"><div class="o" style="position:static">1</div><div class="m">Tek oyuncu</div></button><button class="c" id="b2" style="text-align:center"><div class="o" style="position:static">🌐</div><div class="m">Oda kur (1-4 kişi, çevrimiçi)</div></button></div><h2>Odaya katıl</h2><input id="cdI" placeholder="Oda kodu (5 karakter)" maxlength="5" ${INP}><button class="b" id="b3">Katıl</button>${errMsg?`<div class="m" style="color:#ffb4b4">${errMsg}</div>`:''}${on?'':'<div class="m">⚠ Çevrimiçi kütüphane yüklenemedi. Oda kurma ve katılma için internete bağlı bir bilgisayarda aç.</div>'}`;
+  const nm=()=>{myName=clean(g('nmI').value)||'Oyuncu';try{localStorage.setItem('cnd_name',myName)}catch(e){}return myName};
+  g('b1').onclick=()=>solo(nm());g('b2').onclick=()=>mkRoom(nm());g('b3').onclick=()=>joinRoom(g('cdI').value,nm());
+}
+function rLobby(){
+  app.innerHTML=`<h2>Oda kodu: <span class="code">${S.code||'...'}</span></h2><div class="m">Arkadaşların "Odaya katıl" bölümüne bu kodu yazarak kendi bilgisayarından bağlanır. En fazla 4 kişi.</div><div class="tb">${S.pl.map(p=>`<span class="chip">${p.id==NET.me?'⭐ ':''}${p.name}${p.id=='p0'?' (host)':''}</span>`).join('')}</div>${NET.host?`<button class="b" id="go">Oyunu başlat (${S.pl.length} oyuncu)</button>`:'<div class="m">Host oyunu başlatmasını bekliyorsun...</div>'}`;
+  if(NET.host)g('go').onclick=()=>send({t:'start'});
+}
+function rSetup(){
+  const me=S.pl.find(p=>p.id==NET.me),st=`<div class="tb">${S.pl.map(p=>`<span class="chip">${p.name}: ${p.club&&p.fname?'hazır ✔':'seçiyor...'}</span>`).join('')}</div>`;
+  if(!me.club){
+    app.innerHTML=`<h2>${me.name}: amblemini seç</h2><div class="m">Seçtiğin kulübün 🧬 DNA puanı: aynı kulüpten oyuncu en yüksek, aynı ligden daha az, aynı bölgeden (Güney / Kuzey / Doğu Avrupa) en az puan verir.</div>${st}<div class="g">${me.eo.map((c,i)=>`<button class="c" data-c="${c}" style="text-align:center"><div style="margin:4px auto">${crest(c,i)}</div><b>${c}</b></button>`).join('')}</div>`;
+    Q('button.c').forEach(b=>b.onclick=()=>send({t:'club',c:b.dataset.c}));
+  }else if(!me.fname){
+    app.innerHTML=`<h2>${me.name}: dizilişini seç</h2>${st}<div class="g">${me.fo.map(k=>`<button class="c" data-k="${k}"><div class="o">${k}</div>${pitch(k)}</button>`).join('')}</div>`;
+    Q('button.c').forEach(b=>b.onclick=()=>send({t:'form',k:b.dataset.k}));
+  }else app.innerHTML=`<h2>Diğer oyuncular bekleniyor...</h2>${st}`;
+}
+function rDraft(){
+  const n=S.pl.length,p=cur(),r=S.tot/n|0,mine=p.id==NET.me,t=tmx(p.sq,p.club);
+  app.innerHTML=`<h2>Seçim ${r+1}/11 – ${p.name}: ${F[p.fname][p.sq.length]} seç <span class="m">(Amblem: ${p.club})</span></h2>${n>1?`<div class="tb">${S.pl.map(x=>`<span class="chip" ${x==p?'style="border-color:#7fb0ff;background:rgba(127,176,255,.2)"':''}>${x.name}${x.off?' (çevrimdışı)':''} ${x.sq.length}/11 · ⭐${tmx(x.sq,x.club).tot}</span>`).join('')}</div>`:''}${tmb(t)}${mine?'':`<div class="m">${p.name} seçiyor...</div>`}<div class="g">${S.opts.map((i,k)=>{const q=P[i],d=dtc(q,p.club);return `<button class="c fl${mine?'':' nop'}" data-i="${k}" style="--d:${k*.6+.3}s"><div class="inn"><div class="bk">${ball}<b>CHAMPIONS<br>NIGHT DRAFT</b><small>★ UCL EDITION ★</small></div><div class="ft pc ${tr(q)} dna${d}"><div class="ic">${kit(q)}</div><div class="o">${q.o}</div><b>${q.n}</b><div class="m">${q.c} · ${q.y} · ${q.p}</div>${q.o>=93?'<div><b>⭐ EFSANE</b></div>':''}${d?`<div class="dn">🧬</div>`:''}</div></div></button>`}).join('')}</div><div class="g" ${GRID}>${S.pl.map(x=>`<div><h2 style="border:0;padding:0;text-align:center">${x.name}</h2>${pitch(x.fname,x.sq.map(i=>P[i]))}</div>`).join('')}</div>`;
+  if(mine)Q('button.c').forEach(b=>b.onclick=()=>send({t:'pick',i:+b.dataset.i,n:S.tot}));
+}
+function rReady(){
+  app.innerHTML=`<h2>Kadrolar hazır</h2><div class="g" ${GRID}>${S.pl.map((x,i)=>`<div><div style="text-align:center">${crest(x.club,50+i)}</div><h2 style="text-align:center;border:0;padding:0">${x.name}</h2>${tmb(tmx(x.sq,x.club))}${pitch(x.fname,x.sq.map(j=>P[j]))}</div>`).join('')}</div><button class="b" id="go">Lig aşamasını oyna</button>`;
+  g('go').onclick=()=>send({t:'lg'});
+}
+function rLeague(){
+  const gt=S.gt,nmi=i=>gt[i].h?`<b>${gt[i].name}</b>`:gt[i].name,H=gt.map((_,i)=>i).filter(i=>gt[i].h),mi=H.find(i=>gt[i].h==NET.me),vi=FV>=0&&H[FV]!=null?H[FV]:(mi!=null?mi:H[0]),R=rank();
+  const fx=S.gr.map((r,i)=>{const p=r.find(q=>q[0]==vi||q[1]==vi),L=S.gl.find(l=>l.w==i&&(l.a==vi||l.b==vi)),my=L?(p[0]==vi?L.x-L.y:L.y-L.x):0;return `<div class="fx ${i==S.gw?'now':''}"><b>Hafta ${i+1}</b><span>${nmi(p[0])} ${L?'<b>'+L.x+'-'+L.y+'</b>':'vs'} ${nmi(p[1])}</span><em>${L?(my>0?'Galibiyet +3':my==0?'Beraberlik +1':'Mağlubiyet 0'):i==S.gw?'Sıradaki':'Bekliyor'}</em></div>`}).join('');
+  const nx=S.gw<8?`<div class="nx"><div><small>SIRADAKİ HAFTA · HAFTA ${S.gw+1}</small>${S.gr[S.gw].filter(q=>gt[q[0]].h||gt[q[1]].h).map(q=>`<div>${nmi(q[0])} vs ${nmi(q[1])}</div>`).join('')}</div><div><button class="b" id="sw">⚽ Haftayı Simüle Et</button> <button class="b" id="sa" style="background:#334">Kalan haftaları hızlı simüle et</button></div></div>`:`<div class="nx"><div><small>LİG AŞAMASI BİTTİ</small>${H.map(i=>`<div>${gt[i].name}: ${R.indexOf(i)+1}. sıra</div>`).join('')}</div><button class="b" id="ko">Eleme turlarına geç</button></div>`;
+  const tabs=H.length>1?`<div class="tb">${H.map((i,k)=>`<button class="b" data-f="${k}" style="margin:0;${i==vi?'':'background:#334'}">${gt[i].name}</button>`).join('')}</div>`:'';
+  app.innerHTML=`<h2>Lig Aşaması · Hafta ${Math.min(S.gw+1,8)}/8 <span class="chip">${S.gw}/8 hafta simüle edildi</span></h2><div class="m">İlk 8: doğrudan Son 16 · 9-24: Play-off · 25-36: elendi</div>${nx}<h2>Fikstür: ${gt[vi].name}</h2>${tabs}<div class="fxs">${fx}</div><h2>Puan Durumu (36 Takım)</h2><div class="t"><table><tr><th>#</th><th>Takım</th><th>O</th><th>G</th><th>B</th><th>M</th><th>Av</th><th>P</th></tr>${R.map((i,k)=>{const t=gt[i];return `<tr class="${t.h?'me':''} ${k==7?'q8':''} ${k==23?'q24':''}"><td>${k+1}</td><td>${t.name}</td><td>${t.pl}</td><td>${t.w}</td><td>${t.d}</td><td>${t.l}</td><td>${t.gf-t.ga}</td><td><b>${t.pts}</b></td></tr>`}).join('')}</table></div>`;
+  Q('button[data-f]').forEach(b=>b.onclick=()=>{FV=+b.dataset.f;render()});
+  if(g('sw')){g('sw').onclick=()=>send({t:'simw',w:S.gw});g('sa').onclick=()=>send({t:'simA'})}
+  else g('ko').onclick=()=>send({t:'tokm'});
+}
+function rKo(){
+  const k=S.ko,gt=S.gt,s=k.st,NM=['Play-off','Son 16','Çeyrek final','Yarı final','Final'],nmi=i=>gt[i].h?`<b>${gt[i].name}</b>`:gt[i].name,done=k.rs.every(r=>r),hs=k.pr.flat().filter(i=>gt[i].h).map(i=>gt[i].name);
+  app.innerHTML=`<h2>${NM[s]} <span class="chip">${s<4?'iki maç':'tek maç'}</span></h2><div class="m">${hs.length?'Bu turdaki oyuncular: '+hs.join(', '):'Oyuncu takımları elendi, turnuvayı izliyorsunuz.'}</div>`+(done?'':`<button class="b" id="qa" style="background:#334">Turu hızlı simüle et</button>`)+`<div class="fxs">${k.pr.map((p,i)=>{const r=k.rs[i];return `<div class="fx ${gt[p[0]].h||gt[p[1]].h?'now':''}"><span>${nmi(p[0])} vs ${nmi(p[1])}${r?'<br><small class="m">'+r.t+'</small>':''}</span>${r?`<em>${nmi(r.w)} ✔</em>`:`<button class="b" data-m="${i}" style="margin:0">⚽ Simüle Et</button>`}</div>`}).join('')}</div>`+(done?(s==4?`<h2>🏆 Şampiyon: ${nmi(k.rs[0].w)}</h2><button class="b" onclick="location.reload()">Yeni oyun</button>`:`<button class="b" id="nx">Sonraki tur: ${NM[s+1]}</button>`):'');
+  Q('button[data-m]').forEach(b=>b.onclick=()=>send({t:'simm',st:s,i:+b.dataset.m}));
+  if(g('qa'))g('qa').onclick=()=>send({t:'simk',st:s});
+  if(g('nx'))g('nx').onclick=()=>send({t:'nk',st:s});
+}
+render();
+</script></body></html>
